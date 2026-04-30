@@ -1,0 +1,20 @@
+[
+  {
+    "id": "miditadi",
+    "title": "Bo suu tap MIDITADI",
+    "cta": "Kham pha ngay",
+    "productIds": ["miditadi-brown", "rn541-allwhite"]
+  },
+  {
+    "id": "running",
+    "title": "Running Essentials",
+    "cta": "Xem tat ca",
+    "productIds": ["ezrun-sport", "rn541-allwhite"]
+  },
+  {
+    "id": "classic",
+    "title": "Snap Classic 2",
+    "cta": "Mua bo suu tap",
+    "productIds": ["snap-classic-ogblack", "miditadi-brown"]
+  }
+]

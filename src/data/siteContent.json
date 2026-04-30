@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "Crafted with Vision",
+    "title": "Make Yourself",
+    "subtitle": "RieNevan tạo ra những đôi giày cho người trẻ Việt Nam — dám thể hiện, dám khác biệt, dám bước ra ngoài khuôn mẫu.",
+    "ctaPrimary": "Mua ngay",
+    "ctaSecondary": "Xem bộ sưu tập"
+  },
+  "aboutPreview": {
+    "title": "Câu chuyện RieNevan",
+    "body": "Rienevan sinh ra từ nhịp sống đường phố Việt Nam - táo bạo, nguyên bản và luôn chuyển động. Mọi thiết kế đều mang DNA bản lĩnh của người trẻ: dám thể hiện, dám khác biệt, dám bước ra khỏi khuôn mẫu."
+  },
+  "footer": {
+    "tagline": "Crafted with Vision. Connected by Culture.",
+    "links": [
+      { "label": "Trang chủ", "to": "/" },
+      { "label": "Cửa hàng", "to": "/shop" },
+      { "label": "About us", "to": "/about" }
+    ],
+    "socials": [
+      { "label": "Instagram", "href": "https://instagram.com" },
+      { "label": "Facebook", "href": "https://facebook.com" },
+      { "label": "Shopee", "href": "https://shopee.vn" }
+    ]
+  }
+}

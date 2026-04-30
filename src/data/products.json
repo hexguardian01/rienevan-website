@@ -1,0 +1,66 @@
+[
+  {
+    "id": "rn541-allwhite",
+    "slug": "rn541-allwhite",
+    "name": "RN541 Allwhite",
+    "colorway": "Trắng",
+    "price": 1890000,
+    "shortDescription": "Sneaker \"best seller\" với công nghệ đế E-LIGHTWEIGHT.",
+    "description": "RN541 là dòng sản phẩm sneaker \"best seller\" của RieNevan, phù hợp cho nhiều hoạt động đa dụng với chất lượng bền bỉ đã được khẳng định trên thị trường.\n\nVới thiết kế đế hoa văn Trống Đồng đặc trưng của Văn hóa Việt Nam. Chất liệu da được cải tiến mềm và cao cấp hơn, đệm lót dày tăng cảm giác mềm mại, êm ái khi sử dụng.\n\nĐặc điểm:\nGiày thời trang\nPhối màu: Trắng\nChất liệu: Da Nhân Tạo Cao Cấp / Vải 3D Mesh\nCông nghệ Đế E-LIGHTWEIGHT",
+    "sizes": ["38", "39", "40", "41", "42", "43"],
+    "tags": ["Best Seller", "Lifestyle"],
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1549298916-f52d724204b4?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=80"
+    ]
+  },
+  {
+    "id": "ezrun-sport",
+    "slug": "ezrun-sport",
+    "name": "EZ Run Sport",
+    "colorway": "Sport Green",
+    "price": 1750000,
+    "shortDescription": "Giày chạy bộ cho người mới với đế E2-Lite cải tiến.",
+    "description": "Ez Run là sản phẩm dành cho người mới chạy bộ. Với bộ đế được tích hợp công nghệ E2-Lite được cải tiến độ đàn hồi và trợ lực khi chạy. Giữ vững độ ổn định cho từng bước chạy và khả năng hoàn trả năng lượng cực tốt. Tiết kiệm sức lực hơn cho những người mới chạy.\n\nBề mặt giày được sử dụng vải Mesh siêu nhẹ mang lại cảm giác mềm mại hơn, thoáng khí hơn, ôm sát bàn chân của bạn. Dây buộc vừa vặn, năng động và lớp đệm hỗ trợ ở phần giữa bàn chân và quanh bàn chân của bạn tạo nên phần cổ giày vừa vặn và an toàn.",
+    "sizes": ["38", "39", "40", "41", "42", "43", "44"],
+    "tags": ["Running", "E2-Lite"],
+    "images": [
+      "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=80"
+    ]
+  },
+  {
+    "id": "miditadi-brown",
+    "slug": "miditadi-brown",
+    "name": "MIDITADI Brown",
+    "colorway": "Nâu / Trắng / Kem",
+    "price": 1990000,
+    "shortDescription": "Dòng sản phẩm mang tinh thần văn hóa Việt Nam.",
+    "description": "Tên gọi MI ĐI TA ĐI với ý nghĩa \"mi, ta\" là từ địa phương của miền người miền Trung, nơi mà RieNevan được sinh ra và lớn lên. \"Mi đi Ta đi\" được RieNevan ấp ủ ra mắt với mong muốn mang lại một \"người bạn\" đồng hành trên những bước chân của người Việt.\n\nTên sản phẩm và ý nghĩa được đặt bởi khách hàng: Nguyễn Trần Trịnh Khoa\n\nCHI TIẾT SẢN PHẨM:\nTrọng lượng: 300g / chiếc (Size 42 Nam)\nPhối màu: NÂU / TRẮNG / KEM\nChất liệu Upper: Da MICROFIBER Cao Cấp\nCông nghệ đế: Cao Su Đúc Nguyên Khối\nĐệm Lót trong: Foam Kháng khuẩn",
+    "sizes": ["39", "40", "41", "42", "43"],
+    "tags": ["Collab", "Premium"],
+    "images": [
+      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=900&q=80"
+    ]
+  },
+  {
+    "id": "snap-classic-ogblack",
+    "slug": "snap-classic-ogblack",
+    "name": "Snap Classic 2 OG Black",
+    "colorway": "OG Black",
+    "price": 1690000,
+    "shortDescription": "Silhouette cổ điển với đế cải tiến và màu trung tính.",
+    "description": "Snap Classic 2 refines a clean street-ready upper with improved sole comfort. A neutral color palette and minimalist branding make it easy to style for both daily city wear and creative outfits.\n\nĐặc điểm:\nGiày thời trang đường phố\nPhối màu: Đen\nChất liệu: Da tổng hợp cao cấp\nĐế: Cao su nguyên khối",
+    "sizes": ["38", "39", "40", "41", "42", "43"],
+    "tags": ["Classic", "Street"],
+    "images": [
+      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80"
+    ]
+  }
+]
