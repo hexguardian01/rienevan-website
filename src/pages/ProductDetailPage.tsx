@@ -1,248 +1,187 @@
-import { useMemo, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
-import { Button } from '../components/ui/Button'
-import { Tag } from '../components/ui/Tag'
-import { getProductBySlug, getProducts } from '../data'
-import { ProductCard } from '../components/product/ProductCard'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+
+// Product images from Figma node 8818:15619
+const imgMainShoe = 'https://www.figma.com/api/mcp/asset/79ec72db-f08a-43dd-a20d-eeb5b08a23ca'
+const imgDetail1 = 'https://www.figma.com/api/mcp/asset/59c39549-35eb-4899-b97a-5e87e7d2d7db'
+const imgDetail2 = 'https://www.figma.com/api/mcp/asset/07e018ff-aaeb-4e5d-bdef-ce6eec08b2d9'
+const imgDetail3 = 'https://www.figma.com/api/mcp/asset/6cef0288-876a-4999-93d9-e78e97ffeac4'
+const imgDetail4 = 'https://www.figma.com/api/mcp/asset/ff9a3219-6667-4453-9beb-220e45a380f6'
+const imgDetail5 = 'https://www.figma.com/api/mcp/asset/a4b11c97-139b-4902-b479-cd15d304f432'
+
+const SIZES = ['36', '37', '38', '40', '42']
 
 export function ProductDetailPage() {
-  const { slug = '' } = useParams()
-  const product = useMemo(() => getProductBySlug(slug), [slug])
-  const [activeImg, setActiveImg] = useState(0)
-  const [size, setSize] = useState<string | null>(null)
+  const { slug: _slug } = useParams()
+  const [selectedSize, setSelectedSize] = useState('37')
   const [qty, setQty] = useState(1)
 
-  const related = useMemo(
-    () => getProducts().filter((p) => p.slug !== slug).slice(0, 3),
-    [slug]
-  )
-
-  if (!product) return <Navigate to="/" replace />
-
-  const prevImg = () =>
-    setActiveImg((i) => (i === 0 ? product.images.length - 1 : i - 1))
-  const nextImg = () =>
-    setActiveImg((i) => (i === product.images.length - 1 ? 0 : i + 1))
-
   return (
-    <>
-      {/* ── PRODUCT MAIN ── */}
-      <div className="bg-white">
-        <div className="container py-6 md:py-14">
-          <div className="grid gap-8 lg:grid-cols-2">
+    <div className="bg-white min-h-screen">
+      {/* ── Top card: breadcrumb + main product area ────────────── */}
+      <div className="border-b border-dashed border-black/50 flex flex-col lg:flex-row">
+        {/* Left column: main image */}
+        <div className="lg:w-[691px] shrink-0 border-r border-dashed border-black/50 relative">
+          {/* Breadcrumb */}
+          <div className="absolute top-5 left-5 flex items-center gap-1 font-['Space_Grotesk'] text-[16px]">
+            <Link to="/shop" className="text-[#0c0c0c] hover:underline tracking-[-0.64px]">
+              Cửa hàng /
+            </Link>
+            <span className="text-[#0c0c0c]/50 ml-1">RN541 - WHATEVER</span>
+          </div>
 
-            {/* ── GALLERY ── */}
-            <div>
-              {/* Mobile: swipeable carousel */}
-              <div className="relative overflow-hidden bg-brand-offwhite md:hidden">
-                <img
-                  src={product.images[activeImg] ?? product.images[0]}
-                  alt={product.name}
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                {/* Prev / Next */}
-                <button
-                  type="button"
-                  onClick={prevImg}
-                  aria-label="Previous"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/70 p-1.5 text-brand-black"
-                >
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={nextImg}
-                  aria-label="Next"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/70 p-1.5 text-brand-black"
-                >
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-                {/* Pagination dots */}
-                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
-                  {product.images.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setActiveImg(i)}
-                      aria-label={`Image ${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all ${
-                        activeImg === i ? 'w-4 bg-brand-black' : 'w-1.5 bg-zinc-400'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
+          {/* Main shoe image with carousel arrows */}
+          <div className="relative flex items-center justify-center h-[455px] mt-[68px]">
+            <button className="absolute left-3 w-8 h-8 flex items-center justify-center text-[#0c0c0c] hover:text-[#feb101] transition-colors">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <img src={imgMainShoe} alt="RN541 - WHATEVER" className="w-[455px] h-[455px] object-contain" />
+            <button className="absolute right-3 w-8 h-8 flex items-center justify-center text-[#0c0c0c] hover:text-[#feb101] transition-colors">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
 
-              {/* Desktop: main + thumbnail strip */}
-              <div className="hidden md:block">
-                <div className="overflow-hidden bg-brand-offwhite">
-                  <img
-                    src={product.images[activeImg] ?? product.images[0]}
-                    alt={product.name}
-                    className="aspect-square w-full object-cover"
-                  />
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  {product.images.map((img, i) => (
-                    <button
-                      key={img}
-                      type="button"
-                      onClick={() => setActiveImg(i)}
-                      className={`overflow-hidden border-2 transition ${
-                        activeImg === i
-                          ? 'border-brand-black'
-                          : 'border-transparent hover:border-zinc-300'
-                      }`}
-                    >
-                      <img
-                        src={img}
-                        alt={`${product.name} view ${i + 1}`}
-                        className="aspect-square w-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+          {/* Carousel pagination dots */}
+          <div className="flex justify-center gap-2 py-4">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className={`w-2 h-2 rounded-full ${i === 0 ? 'bg-[#0c0c0c]' : 'bg-[#0c0c0c]/20'}`} />
+            ))}
+          </div>
+        </div>
 
-            {/* ── INFO ── */}
-            <div className="flex flex-col">
-              <p className="bracket-label">{product.colorway}</p>
-              <h1 className="mt-2 text-2xl font-black uppercase leading-tight tracking-tight md:text-5xl">
-                {product.name}
-              </h1>
+        {/* Right column: product info */}
+        <div className="flex-1 p-5">
+          {/* Size guide button — top right */}
+          <div className="flex justify-end mb-8">
+            <button className="border border-[#0c0c0c] h-[44px] px-6 font-['Space_Grotesk'] font-normal text-[16px] text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white transition-colors">
+              Size guide
+            </button>
+          </div>
 
-              {/* Purchase count — mobile only */}
-              <p className="mt-1 text-xs text-zinc-400 md:hidden">
+          <div className="flex flex-col gap-12">
+            {/* Name + purchase count */}
+            <div className="flex flex-col gap-3">
+              <p className="font-['Space_Grotesk'] font-bold text-[24px] text-[#0c0c0c]">
+                RN541 - WHATEVER
+              </p>
+              <p className="font-['Space_Grotesk'] font-medium text-[16px] text-[#0c0c0c]">
                 (99,999 lượt mua)
               </p>
+            </div>
 
-              {/* Price */}
-              <div className="mt-3 flex items-baseline gap-3">
-                <p className="text-xl font-bold md:text-2xl">
-                  {new Intl.NumberFormat('vi-VN').format(product.price)}đ
+            {/* Price */}
+            <div className="flex flex-col gap-2">
+              <p className="font-['Space_Grotesk'] font-medium text-[20px] text-[#0c0c0c]/50 line-through">
+                990,000₫
+              </p>
+              <div className="flex items-center gap-3">
+                <p className="font-['Space_Grotesk'] font-bold text-[24px] text-[#0c0c0c]">
+                  495,000₫
                 </p>
-                <span className="rounded bg-brand-yellow px-2 py-0.5 text-xs font-bold text-brand-black md:hidden">
-                  -10%
-                </span>
+                <div className="border border-[#0c0c0c] px-1 h-[30px] flex items-center justify-center">
+                  <span className="font-['Space_Grotesk'] font-medium text-[16px] text-[#0c0c0c]">-50%</span>
+                </div>
               </div>
+            </div>
 
-              {/* Tags */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {product.tags.map((tag) => (
-                  <Tag key={tag} label={tag} />
+            {/* Size selector */}
+            <div className="flex flex-col gap-3">
+              <p className="font-['Space_Grotesk'] font-medium text-[20px] text-[#0c0c0c]">Kích thước:</p>
+              <div className="flex items-center gap-2">
+                {SIZES.map((size) => (
+                  <button
+                    key={size}
+                    onClick={() => setSelectedSize(size)}
+                    className={`w-[50px] h-[40px] flex items-center justify-center font-['Space_Grotesk'] font-normal text-[16px] border transition-colors ${
+                      selectedSize === size
+                        ? 'bg-[#0c0c0c] text-white border-[#0c0c0c]'
+                        : 'bg-white text-[#0c0c0c] border-[#0c0c0c]'
+                    }`}
+                  >
+                    {size}
+                  </button>
                 ))}
               </div>
+            </div>
 
-              {/* Size selector */}
-              <div className="mt-6 border-t border-zinc-100 pt-5">
-                <p className="bracket-label mb-3">Kích thước:</p>
-                <div className="flex flex-wrap gap-2">
-                  {product.sizes.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => setSize(s)}
-                      className={`min-w-[2.75rem] border px-3 py-2 text-sm font-semibold transition ${
-                        size === s
-                          ? 'border-brand-black bg-brand-black text-white'
-                          : 'border-zinc-200 bg-white hover:border-brand-black'
-                      }`}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
+            {/* Color swatch */}
+            <div className="flex flex-col gap-3">
+              <p className="font-['Space_Grotesk'] font-medium text-[20px] text-[#0c0c0c]">Màu sắc</p>
+              <div className="flex items-center gap-3">
+                <div className="w-[50px] h-[40px] bg-[#f2f2f2] border border-[#0c0c0c]" />
+                <div className="w-[50px] h-[40px] border border-transparent" />
               </div>
+            </div>
 
-              {/* Color */}
-              <div className="mt-4">
-                <p className="bracket-label mb-3">Màu sắc</p>
-                <div className="h-9 w-9 border-2 border-brand-black bg-white" />
-              </div>
-
-              {/* Quantity + Add to cart */}
-              <div className="mt-6 flex items-stretch gap-3">
-                {/* Quantity */}
-                <div className="flex border border-zinc-200">
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    className="w-10 text-lg font-semibold hover:bg-zinc-50"
-                  >
-                    −
-                  </button>
-                  <span className="flex w-10 items-center justify-center text-sm font-semibold">
-                    {qty}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => q + 1)}
-                    className="w-10 text-lg font-semibold hover:bg-zinc-50"
-                  >
-                    +
-                  </button>
-                </div>
-
-                {/* Add to cart */}
+            {/* Quantity + Add to cart */}
+            <div className="flex items-end gap-4">
+              {/* Quantity control */}
+              <div className="flex items-center">
                 <button
-                  type="button"
-                  className="flex-1 bg-brand-black py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-zinc-800"
+                  onClick={() => setQty(Math.max(1, qty - 1))}
+                  className="w-[50px] h-[50px] border border-[#0c0c0c] flex items-center justify-center font-['Space_Grotesk'] font-medium text-[24px] text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white transition-colors"
                 >
-                  Thêm vào giỏ
+                  -
+                </button>
+                <div className="w-[70px] h-[50px] border-y border-[#0c0c0c] flex items-center justify-center font-['Space_Grotesk'] font-medium text-[24px] text-[#0c0c0c]">
+                  {qty}
+                </div>
+                <button
+                  onClick={() => setQty(qty + 1)}
+                  className="w-[50px] h-[50px] border border-[#0c0c0c] flex items-center justify-center font-['Space_Grotesk'] font-medium text-[24px] text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white transition-colors"
+                >
+                  +
                 </button>
               </div>
 
-              {/* Buy now */}
-              <div className="mt-3 hidden md:block">
-                <Button variant="outline">Mua ngay</Button>
-              </div>
-
-              {/* Description */}
-              <div className="mt-8 border-t border-zinc-100 pt-6">
-                <p className="bracket-label mb-3">Thông tin sản phẩm</p>
-                <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-600">
-                  {product.description}
-                </p>
-              </div>
-
-              {/* Contact */}
-              <p className="mt-6 text-xs text-zinc-400">
-                Hotline: +84 777521722
-              </p>
+              {/* Add to cart button */}
+              <button className="flex-1 h-[54px] bg-[#0c0c0c] text-white font-['Space_Grotesk'] font-medium text-[20px] hover:bg-black/80 transition-colors">
+                Thêm vào giỏ
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── RELATED PRODUCTS ── */}
-      <div className="border-t border-zinc-200 py-10 md:py-14">
-        <div className="container">
-          <h2 className="mb-6 text-base font-black uppercase tracking-tight md:text-xl">
-            Sản phẩm liên quan
-          </h2>
-
-          {/* Mobile: 3-col compact */}
-          <div className="grid grid-cols-3 gap-1 md:hidden">
-            {related.map((p) => (
-              <Link key={p.id} to={`/product/${p.slug}`} className="block aspect-square overflow-hidden bg-zinc-100">
-                <img src={p.images[0]} alt={p.name} className="h-full w-full object-cover" loading="lazy" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop: full cards */}
-          <div className="hidden gap-4 md:grid md:grid-cols-3">
-            {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
+      {/* ── Description + detail images ─────────────────────────── */}
+      <div className="flex flex-col lg:flex-row">
+        {/* Left: description */}
+        <div className="lg:w-[691px] shrink-0 border-r border-dashed border-black/50 p-5">
+          <h3 className="font-['Space_Grotesk'] font-bold text-[24px] text-[#0c0c0c] mb-6">
+            Thông tin sản phẩm
+          </h3>
+          <div className="font-['Space_Grotesk'] font-normal text-[16px] text-[#0c0c0c] leading-relaxed space-y-4">
+            <p>
+              RN541 là dòng sản phẩm sneaker "best seller" của Rienevan, phù hợp cho nhiều hoạt động đi-dạo với chất lượng tiêu chuẩn tốt đảm bảo tiêu thị trường.
+            </p>
+            <p>
+              Với thiết kế lấy cảm hứng từ Trống Đồng Đông Sơn khu vực thổ địa Việt, chất liệu da nhân tạo cao cấp và vải lưới thổi, giúp chân thoáng khí, êm ái khi sử dụng. Được trang bị công nghệ đế E-LIGHTWEIGHT trong cấu trúc đế giày giúp vững chắc tốt đa khi di chuyển trên mọi địa hình.
+            </p>
+            <div className="mt-4">
+              <p className="font-bold mb-2">Đặc điểm:</p>
+              <ul className="space-y-1 list-none">
+                <li>• Đứng thổi thoáng</li>
+                <li>• Phối màu Trắng</li>
+                <li>• Chất liệu: Da Cao Cấp / Vải 3D Mesh</li>
+                <li>• Công nghệ đế E-LIGHTWEIGHT</li>
+              </ul>
+            </div>
           </div>
         </div>
+
+        {/* Right: detail images stacked */}
+        <div className="flex-1">
+          {[imgDetail1, imgDetail2, imgDetail3, imgDetail4, imgDetail5].map((src, i) => (
+            <div key={i} className="border-b border-dashed border-black/20">
+              <img src={src} alt="" className="w-full object-cover" />
+            </div>
+          ))}
+        </div>
       </div>
-    </>
+    </div>
   )
 }

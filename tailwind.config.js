@@ -16,15 +16,15 @@ export default {
     extend: {
       colors: {
         brand: {
-          yellow: '#f6cf07',
-          black: '#080808',
+          yellow: '#feb101',
+          black: '#0c0c0c',
           offwhite: '#f4f4f2',
-          gray: '#949494',
+          gray: '#888888',
           white: '#ffffff',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         card: '0 4px 24px rgba(0,0,0,0.07)',

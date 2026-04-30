@@ -1,80 +1,51 @@
-# RieNevan Design Tokens
-
-Extracted from Figma canvas `wChCT8uXO2wTDDdRVa44Sb` node `8119:3051`.
-
----
+# RieNevan Design Tokens — Updated
 
 ## Colors
+- bg-white: #ffffff (hero, shop, product — almost all pages are WHITE bg)
+- brand-black: #080808 (text, buttons, header, footer bg)
+- brand-yellow: #f6cf07 (accents, title on shop, footer logo, badges)
+- text-muted: #888 / zinc-500
+- border-grid: 1px solid #e5e5e5 (grid lines between product tiles)
 
-| Token           | Hex       | Usage                          |
-|-----------------|-----------|--------------------------------|
-| brand-black     | #080808   | Background hero, footer, cards |
-| brand-yellow    | #f6cf07   | Accent, CTA, logo accent       |
-| brand-offwhite  | #f4f4f2   | Page background                |
-| brand-white     | #ffffff   | Card backgrounds, text on dark |
-| text-primary    | #080808   | Headings, body on light        |
-| text-muted      | #949494   | Subheadings, labels on light   |
-| text-inverted   | #f4f4f2   | Body text on dark backgrounds  |
-| border-light    | #e5e5e5   | Card borders, dividers         |
+## Header Layout (Desktop)
+[Trang chủ | Cửa hàng | About us]  [centered RIENEVAN logo]  [Search bar | user icon | cart icon]
+- Height: 44px (very thin)
+- White background, thin bottom border
 
----
+## Hero Section (Desktop — WHITE background)
+- Pure white background with grid overlay lines
+- Large product shoe image center-right (no bg)
+- Product callout labels with dotted lines pointing at shoe parts
+- Yellow vertical rectangle blocks on left and right edges (decorative)
+- Bottom left: barcode SVG + "Make Yourself" bold text
+- Middle right: black "Xem thêm" button
+- Far right: 3 color variant circles (stacked vertically)
+- Circle/ellipse behind shoe (light gray stroke)
 
-## Typography
+## Shop Page
+- "Tất cả sản phẩm" — YELLOW, left aligned, large (~36px bold)
+- Right: description paragraph
+- Product grid: 6 columns × 3 rows, each tile is just an image
+- Thin 1px borders between tiles (no card shadow/bg)
+- Footer below grid
 
-- **Display / Hero**: ~72–96px, uppercase or mixed case, very bold (800–900 weight), tight leading
-- **Section Title**: ~32–48px, bold (700), mixed case
-- **Body**: ~14–16px, regular (400), light zinc tone
-- **Label / Eyebrow**: ~11–12px, uppercase, letter-spacing 0.15–0.2em, zinc-500
+## About Page
+- Top: blank/empty section (placeholder for video)
+- Full-width crowd/event photo
+- Below photo: "[ Câu chuyện ]" label left, "MADE TO LET YOU / MAKE YOURSELF" small text right
+- MASSIVE bold uppercase brand statement text (fills width)
+- Yellow square markers at left/right corners
+- Horizontal divider with corner dots
+- "[ Cộng tác ]" section: yellow RIENEVAN logo image left, 2-col text right
 
-### Font
-- Primary: **Inter** (all weights)
-- Secondary display/hero: Slab or display weight of Inter Black (900)
+## Product Detail
+- Breadcrumb: Trang chủ / Cửa hàng / [product name]
+- LEFT column: image carousel (with arrows + 4 dots) + 4 stacked full-width images below
+- RIGHT column: name, "(99,999 lượt mua)", strikethrough + sale price + "-50%" badge, sizes, color swatch, qty + "Thêm vào giỏ"
+- Product info text below buttons
 
----
-
-## Spacing
-
-- Container max-width: **1440px** (full-bleed sections), **1400px** inner content with 20px padding sides
-- Section vertical rhythm: **850px** sections on desktop → collapses on mobile
-- Header height: **68px**
-- Footer height: **331px**
-- Card inner padding: **20–24px**
-- Grid gutter: product cards ~**16–20px** gap
-
----
-
-## Layout Grid
-
-- Desktop: 12-col, 20px margin, full 1440px width
-- Product grid (shop): 6 per row × 3 rows = 18 slots, 233×233px each
-- Section split: left 691px / right 711px (roughly 48/52 split)
-- Two-col sections: 50/50 or 48/52
-
----
-
-## Border Radius
-
-- Cards: **0px** (sharp corners — very editorial)
-- Buttons: appears to be **4–8px** or fully rectangular
-- Section containers: **0px** (full bleed edges)
-
----
-
-## Buttons
-
-- Primary: Dark/black fill, white label, tight padding
-- Secondary/ghost: Outline black or yellow
-
----
-
-## Key Visual Style Notes
-
-- Very **editorial / street fashion** aesthetic
-- **High contrast**: pure black vs white vs yellow
-- **Full-bleed dark sections** alternate with white card sections
-- Hero uses **large stacked typography**, often repeated word for kinetic feel ("Make Yourself Make Yourself Make Yourself")
-- Product images are **large, cropped square** (233×233 in grid, 691×653 in detail)
-- **Minimal decoration**: thin horizontal lines as dividers, corner marker dots
-- Footer always **black background** with white/yellow text
-- Section labels use **bracket notation**: "[ Câu chuyện ]", "[ Liên kết ]", "[ Mạng xã hội ]"
-- Navigation is minimal: 3 links, no icons, uppercase or normal weight
+## Footer (all pages)
+- Black background
+- LEFT: "Crafted with Vision / Connected by Culture" (small yellow text) + RIENEVAN logo (large yellow wordmark)
+- MIDDLE: [ Liên kết ] + links + "Chính sách đổi trả"
+- RIGHT: [ Mạng xã hội ] + socials + phone number
